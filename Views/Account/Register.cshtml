@@ -1,0 +1,153 @@
+@model FinalTest.Mvc.Models.LoginViewModel
+@{
+    ViewData["Title"] = "REGISTER";
+}
+
+<section class="login-hero">
+    <div class="login-card">
+        <h1>FinalTest</h1>
+        <p class="subtitle">Create your account to access the dashboard.</p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert-success">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: middle;">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                @TempData["Success"]
+            </div>
+        }
+
+        <form asp-action="Register" method="post" class="login-form">
+            <div class="form-group">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" class="form-control" placeholder="email@domain.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password">Password</label>
+                <div class="password-input-container">
+                    <input asp-for="Password" type="password" class="form-control password-input" placeholder="•••••••" />
+                    <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                        <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <svg class="eye-off-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                        </svg>
+                    </button>
+                </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+                <small class="form-text text-muted">
+                    Password must be at least 8 characters long, including uppercase, lowercase, numbers, and special characters.
+                </small>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert-error">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: middle;">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    @ViewBag.Error
+                </div>
+            }
+
+            <button type="submit" class="btn-primary">Register</button>
+        </form>
+
+        <div class="form-footer">
+            <p class="help-text">Already have an account? <a asp-action="Login" class="login-link">Login here</a></p>
+            <p class="help-text"><a href="#" class="forgot-password">Forgot your password?</a></p>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButton = document.querySelector('.password-toggle');
+            const passwordInput = document.querySelector('.password-input');
+            const eyeIcon = document.querySelector('.eye-icon');
+            const eyeOffIcon = document.querySelector('.eye-off-icon');
+            
+            if (toggleButton && passwordInput) {
+                toggleButton.addEventListener('click', function() {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    
+                    // Toggle icon visibility
+                    eyeIcon.style.display = type === 'password' ? 'block' : 'none';
+                    eyeOffIcon.style.display = type === 'password' ? 'none' : 'block';
+                });
+            }
+        });
+    </script>
+}
+
+@section Styles {
+    <style>
+        body { background: linear-gradient(135deg,#1f3c88,#0f1c45); color:#f4f6fb; }
+        .login-hero { min-height: calc(100vh - 56px); display:flex; align-items:center; justify-content:center; padding:2rem; }
+        .login-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); border-radius:18px; padding:2.5rem; width:100%; max-width:420px; box-shadow:0 20px 40px rgba(0,0,0,0.25); }
+        .login-card h1 { margin-bottom:.5rem; font-size:2.25rem; font-weight:700; color:#fff; text-align: center; }
+        .subtitle { margin-bottom:2rem; color:#d6dcff; text-align: center; }
+        .form-group { margin-bottom:1.5rem; }
+        label { display:block; margin-bottom:.4rem; font-weight:600; color:#e2e6ff; }
+        .form-control { width:100%; padding:.9rem 1rem; border-radius:10px; border:1px solid rgba(250, 250, 250, 0.2); background:rgba(255,255,255,0.15); color:#fff; }
+        .form-control:focus { outline: none; border-color: #00c2ff; box-shadow: 0 0 0 2px rgba(0, 194, 255, 0.2); }
+        .form-control::placeholder { color:rgba(255,255,255,0.6); }
+        .btn-primary { width:100%; padding:.95rem; border:none; border-radius:10px; background:#00c2ff; color:#041231; font-weight:700; letter-spacing:.5px; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease; }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 24px rgba(0,194,255,0.35); }
+        .text-danger { color: #ff6b6b; font-size: 0.85rem; margin-top: 0.25rem; display: block; }
+        .alert-error { margin-top:1rem; padding:.75rem 1rem; border-radius:8px; background:rgba(255,92,92,0.2); color:#ffc2c2; }
+        .alert-success { margin: 1rem 0; padding:.75rem 1rem; border-radius:8px; background:rgba(46, 204, 113, 0.2); color:#2ecc71; text-align: center; }
+        .form-footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+        .help-text { margin: 0.5rem 0; color:#b5c6ff; font-size:.9rem; text-align:center; }
+        .help-text a { font-weight:600; text-decoration:none; transition: all 0.2s ease; }
+        .login-link { color: #00ffc8 !important; font-weight: 700 !important; }
+        .forgot-password { color: #00d1ff; }
+        .help-text a:hover { text-decoration: underline; opacity: 0.9; }
+        .form-text { color: #8a9bff; font-size: 0.8rem; margin-top: 0.5rem; display: block; }
+        
+        /* Password toggle styles */
+        .password-input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .password-input {
+            padding-right: 40px !important;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s ease;
+        }
+        
+        .password-toggle:hover {
+            color: #fff;
+        }
+        
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+}
